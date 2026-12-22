@@ -6,6 +6,7 @@ import { Button } from '@repo/ui/button'
 import { Input } from '@/components/ui/input'
 import { updateLocation } from './actions'
 import { WeatherIcon } from '@/components/weather/WeatherIcon'
+import { Forecast } from '@/components/weather/Forecast'
 import { useWeather, updateWeatherData } from '@/hooks/useWeather'
 
 export function Content() {
@@ -32,8 +33,8 @@ export function Content() {
 	}, [data])
 
 	return (
-		<>
-			<section className="flex flex-col gap-4 relative">
+		<div className="flex flex-col gap-4 w-full max-w-md px-4 my-6">
+			<section className="flex flex-col">
 				<div className="z-20">
 					<form action={onSubmit} className="relative">
 						<input type="hidden" name="save" value="true" />
@@ -57,12 +58,7 @@ export function Content() {
 					)}
 				</div>
 				{data && data !== 'unavailable' && (
-					<div
-						className="flex gap-2 border border-input rounded-b-md rounded-bl-md px-3 py-2 pt-3 absolute w-full z-10"
-						style={{
-							top: '35px',
-						}}
-					>
+					<div className="flex gap-2 border border-input rounded-b-md px-3 py-2 pt-3 -mt-[5px] z-10">
 						<div>
 							<WeatherIcon condition={data.current.condition.text} />
 						</div>
@@ -72,6 +68,8 @@ export function Content() {
 					</div>
 				)}
 			</section>
-		</>
+			{data === 'unavailable' && <p>Weather unavailable</p>}
+			{data && data !== 'unavailable' && <Forecast data={data} />}
+		</div>
 	)
 }
