@@ -1,5 +1,5 @@
-import type { Data } from '@/app/weather/types'
 import { cookies } from 'next/headers'
+import { fetchWeather } from '@/app/weather/fetchWeather'
 
 export async function GET(request: Request) {
 	const cookieStore = await cookies()
@@ -10,14 +10,10 @@ export async function GET(request: Request) {
 		location,
 	})
 
-	const url = `https://api.weatherapi.com/v1/current.json?key=${process.env.WEATHER_API_KEY}&q=${location}&aqi=no`
-	try {
-		const response = await fetch(url, { cache: 'no-store' })
-		const data = (await response.json()) as Data | Error
+	const data = await fetchWeather(location)
 
-		if (newLocation && !('error' in data)) {
-			cookieStore.set('location', newLocation)
-		}
-		return Response.json(data)
-	} catch (error) {}
+	if (newLocation && !('error' in data)) {
+		cookieStore.set('location', newLocation)
+	}
+	return Response.json(data)
 }

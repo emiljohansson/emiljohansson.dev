@@ -22,6 +22,8 @@ export type Condition =
 export type Data = {
 	location: {
 		name: string
+		localtime: string
+		localtime_epoch: number
 	}
 	current: {
 		temp_f: number
@@ -30,6 +32,31 @@ export type Data = {
 			text: Condition
 		}
 	}
+	forecast: {
+		forecastday: ForecastDay[]
+	}
+}
+
+export type ForecastDay = {
+	date: string
+	day: {
+		maxtemp_c: number
+		mintemp_c: number
+		daily_chance_of_rain: number
+		condition: {
+			text: Condition
+		}
+	}
+	hour: {
+		time: string
+		time_epoch: number
+		temp_c: number
+		is_day: number
+		chance_of_rain: number
+		condition: {
+			text: Condition
+		}
+	}[]
 }
 
 export type Error = {
