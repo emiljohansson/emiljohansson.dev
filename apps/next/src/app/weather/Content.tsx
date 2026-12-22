@@ -45,9 +45,9 @@ export function Content() {
 							onChange={(event) => setLocation(event.currentTarget.value)}
 						/>
 						<Button
-							variant="outline"
-							size="icon"
-							className="absolute right-2 top-1/2 transform -translate-y-1/2 w-7 h-7 border-none"
+							variant="ghost"
+							size={null}
+							className="absolute right-2 top-1/2 transform -translate-y-1/2 w-7 h-7"
 						>
 							<ChevronRight />
 						</Button>
