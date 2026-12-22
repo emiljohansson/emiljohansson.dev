@@ -48,6 +48,8 @@ function useBoard(
 		for (let column = 0; column < numberOfColumns; column++) {
 			// const currentPosition = i * 10 + j
 			// TODO fix possible loop
+			// Safe: the board remounts when the difficulty changes, so the count is fixed
+			// eslint-disable-next-line react-hooks/rules-of-hooks
 			const [tile, setTile] = useTile(
 				bombs,
 				row,

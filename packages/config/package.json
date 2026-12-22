@@ -2,25 +2,21 @@
 	"name": "config",
 	"version": "1.0.0",
 	"license": "MIT",
-	"main": "eslint-preset.js",
+	"main": "eslint-preset.mjs",
 	"dependencies": {
 		"next": "15.5.31",
 		"react": "19.0.0",
 		"react-dom": "19.0.0"
 	},
 	"devDependencies": {
+		"@eslint/js": "9.39.5",
+		"@next/eslint-plugin-next": "15.5.31",
 		"@tailwindcss/typography": "0.5.9",
-		"@typescript-eslint/eslint-plugin": "6.12.0",
-		"@typescript-eslint/parser": "6.12.0",
-		"eslint": "8.57.0",
-		"eslint-config-next": "14.0.3",
-		"eslint-config-prettier": "latest",
-		"eslint-config-standard": "17.1.0",
-		"eslint-plugin-import": "2.29.0",
-		"eslint-plugin-n": "^16.3.1",
-		"eslint-plugin-node": "11.1.0",
-		"eslint-plugin-promise": "6.0.0",
-		"eslint-plugin-react": "7.33.2",
-		"typescript": "5.7.2"
+		"eslint": "9.39.5",
+		"eslint-config-prettier": "10.2.0",
+		"eslint-plugin-react-hooks": "5.2.0",
+		"globals": "17.15.1",
+		"typescript": "5.7.2",
+		"typescript-eslint": "8.77.0"
 	}
 }
