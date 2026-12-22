@@ -45,3 +45,16 @@ Cypress.Commands.add('injectAxe', () => {
 		})
 	})
 })
+
+declare global {
+	namespace Cypress {
+		interface Chainable {
+			waitForClock(): Chainable<void>
+		}
+	}
+}
+
+// The clock only shows a time once React is running, so the page is ready to use
+Cypress.Commands.add('waitForClock', () => {
+	cy.contains('nav a[href="/current-time"]', /\d+:\d\d/)
+})

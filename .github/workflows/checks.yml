@@ -1,0 +1,37 @@
+# Lint, formatting, type checks and unit tests. Vercel builds the apps.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CYPRESS_INSTALL_BINARY: 0
+    steps:
+      - uses: actions/checkout@v7
+      # Uses the pnpm version from "packageManager" in package.json
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Run every check, even if an earlier one fails
+      - run: pnpm lint
+      - if: ${{ !cancelled() }}
+        run: pnpm type-check
+      - if: ${{ !cancelled() }}
+        run: pnpm test

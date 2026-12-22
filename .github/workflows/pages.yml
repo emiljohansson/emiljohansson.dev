@@ -1,0 +1,28 @@
+# Opens every page of apps/next on the site Vercel just deployed.
+# Testing the deployment means GitHub needs no Supabase or weather keys.
+name: Pages
+
+on: deployment_status
+
+permissions:
+  contents: read
+
+jobs:
+  pages:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      endsWith(github.event.deployment.environment, ' emiljohansson-dev')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec cypress install
+      - run: pnpm exec cypress run --browser chrome
+        env:
+          CYPRESS_BASE_URL: ${{ github.event.deployment_status.environment_url }}
