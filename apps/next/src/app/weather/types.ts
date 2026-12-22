@@ -1,5 +1,6 @@
 export type Condition =
 	| 'Clear'
+	| 'Sunny'
 	| 'Partly cloudy'
 	| 'Cloudy'
 	| 'Overcast'

@@ -10,6 +10,7 @@ export function Card() {
 	if (!data)
 		return (
 			<div className="flex gap-3 items-center h-full w-full">
+				<span className="sr-only">Loading weather</span>
 				<div>
 					<Skeleton className="h-12 w-12 rounded-full" />
 				</div>
@@ -28,7 +29,7 @@ export function Card() {
 			</div>
 			<div>
 				<div className="text-2xl">{data.location.name}</div>
-				<div className="text-gray-600 text-xs">
+				<div className="text-gray-600 dark:text-gray-400 text-xs">
 					{data.current.condition.text}°
 				</div>
 			</div>

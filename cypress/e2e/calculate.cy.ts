@@ -3,12 +3,13 @@
 context('Calculate Page', () => {
 	beforeEach(() => {
 		cy.visit('/calculate')
+		cy.waitForReact()
 		cy.injectAxe()
 		cy.intercept('POST', '/api/calculate').as('api')
 	})
 
 	it('validate accessibility', () => {
-		cy.checkA11y(null, null, console.log)
+		cy.validateA11y()
 	})
 
 	it('should calculate 1+2', () => {

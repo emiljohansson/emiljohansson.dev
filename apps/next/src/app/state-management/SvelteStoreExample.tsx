@@ -178,8 +178,13 @@ export function SvelteStoreExample({ initDate }: { initDate: Date }) {
 			>
 				{count} + {doubled} = {sum}
 			</button>
-			<div className="text">{time.toTimeString()}</div>
-			<div className="text">{ticktock}</div>
+			{/* The server's time never matches the browser's, so let them differ */}
+			<div className="text" suppressHydrationWarning>
+				{time.toTimeString()}
+			</div>
+			<div className="text" suppressHydrationWarning>
+				{ticktock}
+			</div>
 		</div>
 	)
 }

@@ -1,0 +1,39 @@
+# Opens every page of apps/next on the site Vercel just deployed.
+# Testing the deployment means GitHub needs no Supabase or weather keys.
+name: Pages
+
+on: deployment_status
+
+permissions:
+  contents: read
+
+jobs:
+  pages:
+    # Without its own name, the skipped run for Games would hide a failure here
+    name: pages (${{ github.event.deployment.environment }})
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      endsWith(github.event.deployment.environment, ' emiljohansson-dev')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec cypress install
+      # Uses Cypress's own browser. Cypress 13 crashes with the newer Chrome on GitHub
+      - run: pnpm exec cypress run 2>&1 | tee cypress.log
+        shell: bash
+        env:
+          CYPRESS_BASE_URL: ${{ github.event.deployment_status.environment_url }}
+      - name: Show what failed on the run's summary page
+        if: failure()
+        run: |
+          sed -i 's/\x1b\[[0-9;]*m//g' cypress.log
+          details=$(sed -n '/^ *[0-9][0-9]* failing/,/(Results)/p' cypress.log)
+          details=${details:-$(tail -n 40 cypress.log)}
+          echo "::error title=Cypress::$(sed 's/%/%25/g' <<< "$details" | awk '{ printf "%s%%0A", $0 }')"
