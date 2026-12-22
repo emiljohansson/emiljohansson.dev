@@ -12,6 +12,7 @@ import {
 
 const conditionsToIcon: Record<Condition, LucideIcon> = {
 	Clear: Sun,
+	Sunny: Sun,
 	'Partly cloudy': Cloud,
 	Cloudy: Cloud,
 	Overcast: Cloud,
@@ -37,6 +38,7 @@ const hex = {
 }
 const colors: Partial<Record<Condition, string>> = {
 	Clear: hex.yellow,
+	Sunny: hex.yellow,
 	Rain: hex.blue,
 	Cloudy: hex.blue,
 	Overcast: hex.blue,
@@ -49,7 +51,8 @@ export function WeatherIcon({
 	condition: Condition
 	size?: 'small' | 'large'
 }) {
-	const Icon = conditionsToIcon[condition || 'Clear']
+	// The weather API has more conditions than the ones listed above
+	const Icon = conditionsToIcon[condition || 'Clear'] ?? Cloud
 	const color = colors[condition] || 'currentColor'
 	const fontSize = size === 'small' ? 22 : 40
 

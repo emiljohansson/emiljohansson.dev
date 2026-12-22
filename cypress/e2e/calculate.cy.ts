@@ -9,7 +9,7 @@ context('Calculate Page', () => {
 	})
 
 	it('validate accessibility', () => {
-		cy.checkA11y(null, null, console.log)
+		cy.validateA11y()
 	})
 
 	it('should calculate 1+2', () => {

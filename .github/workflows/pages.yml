@@ -25,6 +25,12 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec cypress install
-      - run: pnpm exec cypress run --browser chrome
+      - run: pnpm exec cypress run --browser chrome | tee cypress.log
+        shell: bash
         env:
           CYPRESS_BASE_URL: ${{ github.event.deployment_status.environment_url }}
+      - name: Show what failed on the run's summary page
+        if: failure()
+        run: |
+          details=$(sed -n '/^ *[0-9][0-9]* failing/,/(Results)/p' cypress.log | sed 's/%/%25/g' | awk '{ printf "%s%%0A", $0 }')
+          echo "::error title=Cypress::${details:-Cypress did not start, see the log}"
