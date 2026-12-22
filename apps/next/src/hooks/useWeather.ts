@@ -1,21 +1,27 @@
-import type { Data } from '@/app/weather/types'
+import type { Data, Error } from '@/app/weather/types'
 import { useEffect, useState } from 'react'
 import { signal } from '@preact/signals-core'
 
-const weather = signal<Data>()
+type Weather = Data | 'unavailable'
+
+const weather = signal<Weather>()
 
 let initialized = false
 
 async function initWeather() {
 	if (initialized) return
 	initialized = true
-	const response = await fetch('/api/weather')
-	const data = (await response.json()) as Data
-	weather.value = data
+	try {
+		const response = await fetch('/api/weather')
+		const data = (await response.json()) as Data | Error
+		weather.value = 'error' in data ? 'unavailable' : data
+	} catch {
+		weather.value = 'unavailable'
+	}
 }
 
 export function useWeather() {
-	const [data, setData] = useState<Data>()
+	const [data, setData] = useState<Weather>()
 
 	useEffect(() => {
 		weather.subscribe((data) => {

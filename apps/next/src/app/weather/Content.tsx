@@ -19,7 +19,7 @@ export function Content() {
 		setErrorMessage('')
 		const data = await updateLocation(formData)
 
-		if (data.error) {
+		if ('error' in data) {
 			setErrorMessage(data.error.message)
 			return
 		}
@@ -27,7 +27,7 @@ export function Content() {
 	}
 
 	useEffect(() => {
-		if (!data) return
+		if (!data || data === 'unavailable') return
 		setLocation(data.location.name)
 	}, [data])
 
@@ -56,7 +56,7 @@ export function Content() {
 						<p className="text-error text-sm pl-3">{errorMessage}</p>
 					)}
 				</div>
-				{data && (
+				{data && data !== 'unavailable' && (
 					<div
 						className="flex gap-2 border border-input rounded-b-md rounded-bl-md px-3 py-2 pt-3 absolute w-full z-10"
 						style={{

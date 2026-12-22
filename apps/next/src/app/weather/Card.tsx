@@ -22,6 +22,8 @@ export function Card() {
 			</div>
 		)
 
+	if (data === 'unavailable') return <p>Weather unavailable</p>
+
 	return (
 		<div className="flex gap-3 items-center h-full">
 			<div>
