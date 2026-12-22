@@ -4,6 +4,8 @@ import sharedConfig from '@repo/tailwind-config'
 const config = {
 	darkMode: ['class'],
 	content: ['./src/**/*.tsx'],
+	// Keeps the `.dark` variables in styles.css, no component uses the class itself.
+	safelist: ['dark'],
 	presets: [sharedConfig],
 	plugins: [require('tailwindcss-animate')],
 	prefix: 'ui-',

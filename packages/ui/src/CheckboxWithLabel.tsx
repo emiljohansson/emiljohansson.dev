@@ -18,7 +18,7 @@ export const CheckboxWithLabel = ({ labelText, ...props }: Props) => {
 				{...props}
 			>
 				<Indicator>
-					<CheckIcon className="ui-text-primary" />
+					<CheckIcon className="ui-text-black-rich" />
 				</Indicator>
 			</Root>
 			<label className="ui-pl-3" htmlFor={id}>
