@@ -55,7 +55,7 @@ function checkHourLabels(labels: string[]) {
 
 context('Weather forecast', () => {
 	it('shows the next 12 hours in the city’s own time', () => {
-		cy.intercept('/api/weather', weatherAt('2026-12-22 9:15'))
+		cy.intercept('/api/weather', weatherAt('2026-12-22 09:15'))
 		cy.visit('/weather')
 		checkHourLabels([
 			'10 AM',
@@ -81,7 +81,7 @@ context('Weather forecast', () => {
 	})
 
 	it('shows every day the provider returns', () => {
-		cy.intercept('/api/weather', weatherAt('2026-12-22 9:15'))
+		cy.intercept('/api/weather', weatherAt('2026-12-22 09:15'))
 		cy.visit('/weather')
 		items('Coming days').should('have.length', 3)
 		items('Coming days').eq(0).should('contain', 'Today')
@@ -119,7 +119,7 @@ context('Weather forecast', () => {
 	})
 
 	it('updates the forecast when the city changes', () => {
-		cy.intercept('/api/weather', weatherAt('2026-12-22 9:15'))
+		cy.intercept('/api/weather', weatherAt('2026-12-22 09:15'))
 		cy.visit('/weather')
 		items('Coming days').first().should('contain', 'High 91°')
 		cy.get('main input[name="location"]').clear().type('London{enter}')
@@ -140,7 +140,7 @@ context('Weather forecast', () => {
 	})
 
 	it('validate accessibility', () => {
-		cy.intercept('/api/weather', weatherAt('2026-12-22 9:15'))
+		cy.intercept('/api/weather', weatherAt('2026-12-22 09:15'))
 		cy.visit('/weather')
 		items('Coming days').should('have.length', 3)
 		cy.injectAxe()

@@ -47,6 +47,7 @@ export function Content() {
 						/>
 						<Button
 							variant="ghost"
+							aria-label="Show weather"
 							size={null}
 							className="absolute right-2 top-1/2 transform -translate-y-1/2 w-7 h-7"
 						>
