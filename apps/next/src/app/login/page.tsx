@@ -31,11 +31,7 @@ export default async function Page() {
 				>
 					<input type="hidden" name="response_type" value="code" />
 					<input type="hidden" name="client_id" value="id123" />
-					<input
-						type="hidden"
-						name="redirect_uri"
-						value="http://localhost:3000/login/callback"
-					/>
+					<input type="hidden" name="redirect_uri" value="/login/callback" />
 					<input type="hidden" name="scope" value="myscope" />
 					<Image
 						src="/images/logo/apple-touch-icon.png"

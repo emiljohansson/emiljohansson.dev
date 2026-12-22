@@ -28,11 +28,9 @@
 		"tailwindcss-animate": "1.0.7"
 	},
 	"devDependencies": {
-		"@repo/eslint-config": "workspace:*",
 		"@repo/tailwind-config": "workspace:*",
 		"@repo/typescript-config": "workspace:*",
 		"config": "workspace:*",
 		"tsconfig": "workspace:*"
 	}
 }
-

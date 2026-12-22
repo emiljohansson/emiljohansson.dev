@@ -14,6 +14,8 @@ test-results/
 build
 dist
 .next
+next-env.d.ts
+*.tsbuildinfo
 out
 **/public/design
 

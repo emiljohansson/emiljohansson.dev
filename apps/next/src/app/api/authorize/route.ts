@@ -25,6 +25,16 @@ export async function GET(request: NextRequest) {
 		nonce,
 	})
 
+	// Only redirect within this site, otherwise anyone can use it to disguise a link
+	const { origin } = request.nextUrl
+	if (
+		!redirectUri ||
+		!URL.canParse(redirectUri, origin) ||
+		new URL(redirectUri, origin).origin !== origin
+	) {
+		return new Response('Invalid redirect_uri', { status: 400 })
+	}
+
 	const code = crypto.randomBytes(16).toString('hex')
 	authCodes[code] = new Date(Date.now() + 60000).getTime()
 	console.log({ code, authCodes })
@@ -47,9 +57,8 @@ export async function GET(request: NextRequest) {
 	// 	})
 	// }
 
-	const params = new URLSearchParams({
-		code,
-	})
+	const redirectUrl = new URL(redirectUri, origin)
+	redirectUrl.searchParams.set('code', code)
 
-	return redirect(`${redirectUri}?${params.toString()}`)
+	return redirect(redirectUrl.toString())
 }
