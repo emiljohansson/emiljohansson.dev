@@ -54,7 +54,7 @@ export function Content() {
 						</Button>
 					</form>
 					{errorMessage && (
-						<p className="text-error text-sm pl-3">{errorMessage}</p>
+						<p className="text-error text-sm pl-3 py-2">{errorMessage}</p>
 					)}
 				</div>
 				{data && data !== 'unavailable' && (
