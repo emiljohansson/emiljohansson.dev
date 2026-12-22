@@ -6,14 +6,11 @@ import { useClickOutside } from '@/hooks/useClickOutside'
 import { Tables } from '@/lib/database.types'
 import { action, atom } from 'nanostores'
 import { useStore } from '@nanostores/react'
-import { Command, File, Sun, Moon, LucideIcon, Search } from 'lucide-react'
+import { Command, File, Sun, Moon, Search } from 'lucide-react'
 import { Button } from '@repo/ui/button'
 import { useTheme } from 'next-themes'
-
-type Action = Partial<Tables<'project'>> & {
-	Icon: LucideIcon
-	select: () => void
-}
+import { getResults } from './command-menu/getResults'
+import type { Action } from './command-menu/types'
 
 export const $commandMenuIsOpen = atom(false)
 export const openCommandMenu = action(
@@ -91,15 +88,22 @@ export function CommandMenu({ projects }: { projects: Tables<'project'>[] }) {
 	)
 	const router = useRouter()
 	const [selectedIndex, setSelectedIndex] = useState(0)
-	const [list, setList] = useState(initList)
+	const [query, setQuery] = useState('')
+	const list = useMemo(() => getResults(query, initList), [query, initList])
 	const fieldRef = useRef<HTMLInputElement>(null)
 
 	function handleAction(action?: Action) {
 		if (!action) return
-		setList([...initList])
 		closeCommandMenu()
 		action.select()
 	}
+
+	// The field is empty when the menu opens again, so the search must be too
+	useEffect(() => {
+		if (commandMenuIsOpen) return
+		setQuery('')
+		setSelectedIndex(0)
+	}, [commandMenuIsOpen])
 
 	useEffect(() => {
 		fieldRef.current?.focus()
@@ -149,12 +153,7 @@ export function CommandMenu({ projects }: { projects: Tables<'project'>[] }) {
 					placeholder="Type a command or search..."
 					onChange={(event) => {
 						setSelectedIndex(0)
-						setList(
-							initList.filter(
-								({ title }) =>
-									title!.toLowerCase().indexOf(event.currentTarget.value) > -1,
-							),
-						)
+						setQuery(event.currentTarget.value)
 					}}
 				/>
 			</div>
@@ -168,7 +167,8 @@ export function CommandMenu({ projects }: { projects: Tables<'project'>[] }) {
 						onMouseOver={() => setSelectedIndex(index)}
 						onClick={() => handleAction(list[index])}
 					>
-						<project.Icon size={20} /> {project.title}
+						<project.Icon size={20} className="shrink-0" />
+						<span className="min-w-0 break-words">{project.title}</span>
 					</div>
 				))}
 				{list.length < 1 && (
