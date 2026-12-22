@@ -24,8 +24,14 @@ export function WeatherWidget() {
 				variant: 'ghost',
 			})}`}
 		>
-			<WeatherIcon condition={data.current.condition.text} />{' '}
-			{data.current.temp_c}°
+			{data === 'unavailable' ? (
+				'Weather'
+			) : (
+				<>
+					<WeatherIcon condition={data.current.condition.text} />{' '}
+					{data.current.temp_c}°
+				</>
+			)}
 		</Link>
 	)
 }
