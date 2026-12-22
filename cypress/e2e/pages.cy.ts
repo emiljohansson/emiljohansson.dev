@@ -5,7 +5,7 @@ context('Every page', () => {
 	for (const page of Cypress.env('pages') as string[]) {
 		it(`opens ${page}`, () => {
 			cy.visit(page)
-			cy.waitForClock()
+			cy.waitForReact()
 			cy.get('main').should('not.be.empty')
 		})
 	}

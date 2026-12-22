@@ -3,7 +3,7 @@
 context('Calculate Page', () => {
 	beforeEach(() => {
 		cy.visit('/calculate')
-		cy.waitForClock()
+		cy.waitForReact()
 		cy.injectAxe()
 		cy.intercept('POST', '/api/calculate').as('api')
 	})
