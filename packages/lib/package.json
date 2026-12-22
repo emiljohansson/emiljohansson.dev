@@ -10,8 +10,6 @@
 		"type-check": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@preact/signals-core": "1.8.0",
-		"@preact/signals-react": "2.3.0",
 		"@types/jest": "29.5.14",
 		"jest": "29.7.0",
 		"next": "15.5.31",
@@ -24,4 +22,3 @@
 		"tsconfig": "workspace:*"
 	}
 }
-
