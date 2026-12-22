@@ -11,7 +11,7 @@
 	"scripts": {
 		"build": "next build",
 		"dev": "next dev",
-		"lint": "next lint",
+		"lint": "eslint src/",
 		"start": "next start",
 		"type-check": "tsc --noEmit"
 	},
