@@ -9,6 +9,8 @@ permissions:
 
 jobs:
   pages:
+    # Without its own name, the skipped run for Games would hide a failure here
+    name: pages (${{ github.event.deployment.environment }})
     if: >-
       github.event.deployment_status.state == 'success' &&
       endsWith(github.event.deployment.environment, ' emiljohansson-dev')
