@@ -42,8 +42,16 @@ export default async function Page() {
 					/>
 					<h1>Welcome</h1>
 					<p>Log in to continue to All Applications.</p>
-					<input type="text" placeholder="Email" />
-					<input type="password" placeholder="Password" />
+					<input
+						type="text"
+						placeholder="Email"
+						className="dark:text-white dark:placeholder:text-gray-300"
+					/>
+					<input
+						type="password"
+						placeholder="Password"
+						className="dark:text-white dark:placeholder:text-gray-300"
+					/>
 					<button>Continue</button>
 				</form>
 			</Section>
