@@ -27,7 +27,7 @@ export default async function Page() {
 				<form
 					action="/api/authorize"
 					method="get"
-					className="bg-white text-black text-center flex flex-col"
+					className="flex flex-col gap-4 w-80"
 				>
 					<input type="hidden" name="response_type" value="code" />
 					<input type="hidden" name="client_id" value="id123" />
@@ -38,13 +38,21 @@ export default async function Page() {
 						alt="App logo"
 						width={52}
 						height={52}
-						className="mx-auto"
+						className="mx-auto dark:invert"
 					/>
-					<h1>Welcome</h1>
-					<p>Log in to continue to All Applications.</p>
-					<input type="text" placeholder="Email" />
-					<input type="password" placeholder="Password" />
-					<button>Continue</button>
+					<div className="text-center">
+						<h1 className="text-xl font-medium">Welcome</h1>
+						<p>Log in to continue to All Applications.</p>
+					</div>
+					<div className="flex flex-col gap-2">
+						<label htmlFor="login-email">Email</label>
+						<input id="login-email" type="text" className="input" />
+					</div>
+					<div className="flex flex-col gap-2">
+						<label htmlFor="login-password">Password</label>
+						<input id="login-password" type="password" className="input" />
+					</div>
+					<button className="btn-primary justify-center">Continue</button>
 				</form>
 			</Section>
 		</Content>
