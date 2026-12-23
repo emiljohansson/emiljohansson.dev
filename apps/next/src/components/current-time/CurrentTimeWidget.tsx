@@ -8,7 +8,7 @@ export function CurrentTimeWidget() {
 	return (
 		<Link
 			href="/current-time"
-			className={`flex items-center ${buttonVariants({
+			className={`flex items-center px-2 sm:px-4 ${buttonVariants({
 				variant: 'ghost',
 			})}`}
 		>

@@ -106,14 +106,14 @@ export default async function Layout({ children }: PropsWithChildren<unknown>) {
 				background-size: 15px 15px; */}
 					<nav
 						className="
-						flex justify-between items-center
+						flex justify-between items-center gap-2
 						bg-white dark:bg-black
 						border-b border-slate-200 dark:border-zinc-700
-						px-4 py-3
+						px-2 sm:px-4 py-3
 					"
 					>
-						<div className="flex items-center gap-4 text-sm font-medium">
-							<Link href="/" className="flex items-center gap-2">
+						<div className="flex min-w-0 items-center gap-2 sm:gap-4 text-sm font-medium">
+							<Link href="/" className="flex shrink-0 items-center gap-2">
 								<Image
 									src="/images/profile2.jpeg"
 									alt=""
@@ -122,21 +122,21 @@ export default async function Layout({ children }: PropsWithChildren<unknown>) {
 									quality={100}
 									className="rounded-full scale-x-[-1]"
 								/>
-								Emil Johansson
+								<span className="sr-only sm:not-sr-only">Emil Johansson</span>
 							</Link>
 							<HeaderCurrentProject
 								projects={projects || []}
 								initProject={currentProject}
 							/>
 						</div>
-						<div className="flex items-center text-sm font-medium divide-x divide-solid ">
-							<div className="px-2">
+						<div className="flex shrink-0 items-center text-sm font-medium divide-x divide-solid ">
+							<div className="sm:px-2">
 								<WeatherWidget />
 							</div>
-							<div className="px-2">
+							<div className="sm:px-2">
 								<ThemeToggle />
 							</div>
-							<div className="px-2">
+							<div className="sm:px-2">
 								<CurrentTimeWidget />
 							</div>
 						</div>
