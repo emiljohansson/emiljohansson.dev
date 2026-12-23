@@ -28,7 +28,7 @@ export function HeaderCurrentProject({
 	return (
 		<>
 			<span className="text-gray-300">/</span>
-			<span>{currentProject.title}</span>
+			<span className="truncate">{currentProject.title}</span>
 		</>
 	)
 }
