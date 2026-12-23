@@ -21,7 +21,6 @@ export function classNames(...args: (string | { [key: string]: boolean })[]) {
 export async function copyToClipboard(value: string) {
 	try {
 		await navigator.clipboard.writeText(value)
-		console.log(`Copied ${value} to clipboard`)
 	} catch (error) {
 		console.error('failed to copy:', error)
 	}
@@ -53,12 +52,24 @@ export function randomString(props?: {
 		.filter((v) => !!v)
 		.join('')
 	let value = ''
-	let index = length
+	if (!pattern) return value
 
-	while (index--) {
-		const charIndex = Math.floor(Math.random() * pattern.length)
-		value += pattern[charIndex]
+	while (value.length < length) {
+		value += pattern[randomIndex(pattern.length)]
 	}
 
 	return value
+}
+
+// Returns a random whole number from 0 up to, but not including, max (at most 256).
+// A random byte has 256 values. With 87 characters, 0-173 is two full rounds,
+// but 174-255 is not a full one, so it would favor the first characters.
+// Bytes from that last part are thrown away.
+function randomIndex(max: number) {
+	const limit = 256 - (256 % max)
+	const bytes = new Uint8Array(1)
+	do {
+		crypto.getRandomValues(bytes)
+	} while (bytes[0] >= limit)
+	return bytes[0] % max
 }
