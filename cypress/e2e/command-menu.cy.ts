@@ -70,4 +70,40 @@ context('Command menu', () => {
 			cy.get(results).should('not.exist')
 		}
 	})
+
+	it('offers a new password next to the generator page', () => {
+		for (const text of ['pass', 'Passw', 'password', 'PASSWORD']) {
+			search(text)
+			cy.get(results).first().should('have.text', 'Copy a new password')
+			cy.contains(results, 'Password Generator')
+		}
+		for (const text of ['pas', 'password g']) {
+			search(text)
+			cy.contains(results, 'Password Generator')
+			cy.contains(results, 'Copy a new password').should('not.exist')
+		}
+	})
+
+	it('copies a different password each time and closes', () => {
+		search('password{enter}')
+		cy.get(field).should('not.exist')
+
+		cy.contains('button', 'Command Menu').click()
+		search('password')
+		cy.contains(results, 'Copy a new password').click()
+		cy.get(field).should('not.exist')
+
+		cy.get('@copy').should('have.been.calledTwice')
+		cy.get('@copy').then((copy) => {
+			const stub = copy as unknown as sinon.SinonStub
+			const passwords = stub.args.map(([value]) => value as string)
+			for (const password of passwords) {
+				expect(password).to.match(/^[!-~]{20}$/)
+				expect(password).to.match(/[a-z]/i)
+				expect(password).to.match(/[0-9]/)
+				expect(password).to.match(/[^a-z0-9]/i)
+			}
+			expect(passwords[0]).not.to.equal(passwords[1])
+		})
+	})
 })
