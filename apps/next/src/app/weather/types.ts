@@ -43,6 +43,7 @@ export type ForecastDay = {
 		maxtemp_c: number
 		mintemp_c: number
 		daily_chance_of_rain: number
+		daily_chance_of_snow: number
 		condition: {
 			text: Condition
 		}
@@ -53,6 +54,7 @@ export type ForecastDay = {
 		temp_c: number
 		is_day: number
 		chance_of_rain: number
+		chance_of_snow: number
 		condition: {
 			text: Condition
 		}

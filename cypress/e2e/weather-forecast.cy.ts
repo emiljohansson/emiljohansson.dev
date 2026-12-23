@@ -22,6 +22,7 @@ function weatherAt(localtime: string) {
 					maxtemp_c: 90.6 + day,
 					mintemp_c: -70.4 - day,
 					daily_chance_of_rain: 20 + day,
+					daily_chance_of_snow: 0,
 					condition: { text: 'Light rain' },
 				},
 				hour: Array.from({ length: 24 }, (_, hour) => {
@@ -32,6 +33,7 @@ function weatherAt(localtime: string) {
 						temp_c: hour + day * 30,
 						is_day: hour > 6 && hour < 18 ? 1 : 0,
 						chance_of_rain: hour + 50,
+						chance_of_snow: 0,
 						condition: { text: hour > 6 && hour < 18 ? 'Sunny' : 'Clear' },
 					}
 				}),
@@ -95,6 +97,39 @@ context('Weather forecast', () => {
 			.and('contain', 'Light rain')
 			.find('svg')
 			.should('exist')
+	})
+
+	it('shows the chance of snow when snow is likelier than rain', () => {
+		const weather = weatherAt('2026-12-22 09:15')
+		const [today, tomorrow] = weather.forecast.forecastday
+		Object.assign(today.hour[10], { chance_of_rain: 0, chance_of_snow: 56 })
+		Object.assign(today.hour[11], { chance_of_rain: 40, chance_of_snow: 30 })
+		Object.assign(today.day, {
+			daily_chance_of_rain: 10,
+			daily_chance_of_snow: 87,
+		})
+		Object.assign(tomorrow.day, {
+			daily_chance_of_rain: 65,
+			daily_chance_of_snow: 25,
+		})
+		cy.intercept('/api/weather', weather)
+		cy.visit('/weather')
+		items('Next 12 hours')
+			.eq(0)
+			.should('contain', '56% chance of snow')
+			.and('not.contain', 'rain')
+		items('Next 12 hours')
+			.eq(1)
+			.should('contain', '40% chance of rain')
+			.and('not.contain', 'snow')
+		items('Coming days')
+			.eq(0)
+			.should('contain', '87% chance of snow')
+			.and('not.contain', '% chance of rain')
+		items('Coming days')
+			.eq(1)
+			.should('contain', '65% chance of rain')
+			.and('not.contain', 'snow')
 	})
 
 	it('continues into tomorrow late in the evening', () => {

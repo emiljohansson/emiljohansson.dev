@@ -26,10 +26,12 @@ function formatDay(date: string, today: string) {
 	})
 }
 
-function Rain({ chance }: { chance: number }) {
+// Shows only the likelier of the two, and rain when they are equal
+function ChanceOfRainOrSnow({ rain, snow }: { rain: number; snow: number }) {
 	return (
 		<span className={mutedStyle}>
-			{chance}% <span className="sr-only">chance of </span>rain
+			{Math.max(rain, snow)}% <span className="sr-only">chance of </span>
+			{snow > rain ? 'snow' : 'rain'}
 		</span>
 	)
 }
@@ -61,7 +63,10 @@ export function Forecast({ data }: { data: Data }) {
 							/>
 							<span className="sr-only">{hour.condition.text}</span>
 							<span>{Math.round(hour.temp_c)}°</span>
-							<Rain chance={hour.chance_of_rain} />
+							<ChanceOfRainOrSnow
+								rain={hour.chance_of_rain}
+								snow={hour.chance_of_snow}
+							/>
 						</li>
 					))}
 				</ol>
@@ -83,7 +88,10 @@ export function Forecast({ data }: { data: Data }) {
 								<span className="sr-only">{day.condition.text}</span>
 							</span>
 							<span className="text-right">
-								<Rain chance={day.daily_chance_of_rain} />
+								<ChanceOfRainOrSnow
+									rain={day.daily_chance_of_rain}
+									snow={day.daily_chance_of_snow}
+								/>
 							</span>
 							<span className="text-right">
 								<span className="sr-only">High </span>
