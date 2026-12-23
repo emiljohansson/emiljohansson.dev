@@ -20,7 +20,7 @@ export function WeatherWidget() {
 	return (
 		<Link
 			href="/weather"
-			className={`flex items-center gap-1 px-2 sm:px-4 ${buttonVariants({
+			className={`flex items-center gap-1 max-sm:!px-2 ${buttonVariants({
 				variant: 'ghost',
 			})}`}
 		>
